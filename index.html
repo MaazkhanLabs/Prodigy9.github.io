@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAAZ KHAN · asymmetric portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0d17;
+      color: #edeef5;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ===== unique background texture ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(45deg, #1e1f2c 1px, transparent 1px),
+        linear-gradient(-45deg, #202233 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== navigation — sticky, different colour ===== */
+    .nav-strip {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto 0;
+      background: rgba(15, 18, 33, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 80px 16px 80px 16px;
+      padding: 8px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid rgba(255, 195, 90, 0.3);
+      box-shadow: 0 20px 40px -15px #020617;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(140deg, #fbd68b, #eea67b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #cbd5f0;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fccf9b;
+      border-bottom-color: #f0b27a;
+    }
+
+    /* ===== main container — cards with offset ===== */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto 60px;
+      padding: 0 24px;
+    }
+
+    /* ===== HERO — split with giant letter and image overlay ===== */
+    .hero-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 80px;
+      background: #141a2b;
+      border-radius: 80px 20px 80px 20px;
+      padding: 48px 40px;
+      border: 1px solid #eea67b40;
+      box-shadow: 0 30px 30px -20px #030614;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-block::after {
+      content: '✧';
+      font-size: 240px;
+      position: absolute;
+      bottom: -40px;
+      right: -20px;
+      opacity: 0.03;
+      color: #f5bf8f;
+      pointer-events: none;
+      transform: rotate(15deg);
+    }
+
+    .hero-left {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .name-glow {
+      background: linear-gradient(135deg, #fae0ac, #fcaa7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-left p {
+      font-size: 1.2rem;
+      color: #b0c1e6;
+      max-width: 500px;
+      margin-bottom: 28px;
+      border-left: 6px solid #fbb47b;
+      padding-left: 20px;
+    }
+
+    /* call to action — different shape */
+    .cta-block {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: #f5b17b;
+      border: none;
+      padding: 14px 38px;
+      border-radius: 60px 8px 60px 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0b0f1c;
+      border-bottom: 5px solid #a06d48;
+      box-shadow: 0 10px 0 #241f1a;
+      cursor: pointer;
+      transition: 0.08s linear;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .primary-btn:active {
+      transform: translateY(7px);
+      box-shadow: 0 3px 0 #241f1a;
+    }
+
+    .outline-btn {
+      background: transparent;
+      border: 2px solid #f5b17b;
+      padding: 12px 30px;
+      border-radius: 60px 8px 60px 8px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffe1b3;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .outline-btn:hover {
+      background: #f5b17b20;
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* profile image — different shape + border */
+    .profile-frame {
+      width: 260px;
+      height: 260px;
+      border-radius: 50% 20% 50% 20%;
+      background: #212842;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #f5ba87;
+      box-shadow: 0 20px 30px #030614;
+      overflow: hidden;
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      transition: 0.3s;
+    }
+    .profile-frame img:hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    /* skills chip — new arrangement */
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .chip {
+      background: #20273f;
+      padding: 8px 22px;
+      border-radius: 40px 4px 40px 4px;
+      border-left: 4px solid #faa871;
+      font-weight: 500;
+      color: #e2eaff;
+      font-size: 0.95rem;
+    }
+
+    /* ===== section style — asymmetric cards ===== */
+    .section-card {
+      background: #11172a;
+      border-radius: 70px 12px 70px 12px;
+      padding: 48px 44px;
+      margin-bottom: 70px;
+      border: 1px solid #77654b;
+      box-shadow: 0 25px 40px -20px #020614;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: #efcaa6;
+      border-left: 12px solid #fca56b;
+      padding-left: 25px;
+      margin-bottom: 35px;
+    }
+
+    /* about grid */
+    .about-grid {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 2;
+      font-size: 1.2rem;
+      color: #cbd3f0;
+    }
+
+    .about-highlight {
+      flex: 1;
+      background: #1c2340;
+      border-radius: 40px 4px 40px 4px;
+      padding: 26px 24px;
+      border: 2px solid #b3885e;
+    }
+
+    .about-highlight p {
+      margin-bottom: 15px;
+      font-weight: 300;
+    }
+
+    .about-highlight strong {
+      color: #fcd3a5;
+      font-weight: 600;
+    }
+
+    /* projects grid — irregular cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .project-tile {
+      background: #1d263f;
+      border-radius: 50px 6px 50px 6px;
+      padding: 28px 22px;
+      border-left: 8px solid #feac77;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 15px 20px -12px #020617;
+    }
+
+    .project-tile:hover {
+      transform: translateY(-10px) rotate(0.5deg);
+      box-shadow: 0 30px 30px -10px #fda06430;
+    }
+
+    .project-tile h3 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #f2dbbf;
+      margin-bottom: 12px;
+    }
+
+    .project-tile p {
+      color: #adc0ea;
+      margin-bottom: 20px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: #303a5a;
+      padding: 4px 16px;
+      border-radius: 30px;
+      color: #f7cf9a;
+      font-size: 0.85rem;
+    }
+
+    /* footer — different */
+    .foot-block {
+      background: #0e1422;
+      border-radius: 90px 6px 90px 6px;
+      padding: 28px 32px;
+      text-align: center;
+      border: 2px solid #b79464;
+      color: #9aadcc;
+      font-size: 1.1rem;
+    }
+
+    /* responsive touch */
+    @media (max-width: 700px) {
+      .nav-strip {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 20px;
+      }
+      .hero-block {
+        padding: 32px 20px;
+      }
+      .section-card {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== sticky navigation — new look ===== -->
+  <div class="nav-strip">
+    <span class="logo">⍟ MAAZ KHAN</span>
+    <ul class="nav-links">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <!-- ===== HERO (home) ===== -->
+    <div id="home" class="hero-block">
+      <div class="hero-left">
+        <h1>
+          <span class="name-glow">MAAZ KHAN</span><br>
+          builds for the web
+        </h1>
+        <p>✦ Developer with a passion for bold, organic interfaces and smooth interactions. I turn ideas into living code.</p>
+
+        <div class="cta-block">
+          <a href="#projects" class="primary-btn">SEE WORK</a>
+          <a href="#about" class="outline-btn">MORE →</a>
+        </div>
+
+        <!-- skill chips — moved here, different arrangement -->
+        <div class="skill-cloud">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-frame">
+          <!-- updated image placeholder — use your actual image path -->
+          <img src="C:\Users\ayaan\Downloads\maaz khan.jpeg"" alt="Maaz Khan profile">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT section ===== -->
+    <section id="about" class="section-card">
+      <h2 class="section-title">about / background</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm Maaz Khan — I craft digital experiences with a focus on personality and movement. I believe code can be both functional and expressive. My approach mixes structured logic with playful, unexpected details.</p>
+          <br>
+          <p>I've collaborated on open-source tools and built interfaces for small creative studios. Always exploring the balance between minimalism and warmth.</p>
+        </div>
+        <div class="about-highlight">
+          <p><strong>⚡ education</strong> — B.E. in information science · 2025</p>
+          <p><strong>⚡ experience</strong> — frontend intern at lumos lab, 3 personal projects shipped</p>
+          <p><strong>⚡ motto</strong> — “design like no one's watching”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS section ===== -->
+    <section id="projects" class="section-card" style="margin-bottom: 40px;">
+      <h2 class="section-title">featured projects</h2>
+      <div class="project-grid">
+        <!-- project card 1 (stopwatch) but renamed -->
+        <div class="project-tile">
+          <h3>chrono·edge</h3>
+          <p>stopwatch with asymmetric ui, lap cards and haptic‑style feedback. built with vanilla js.</p>
+          <span class="project-tag">live demo</span>
+        </div>
+        <!-- project 2 – tic tac toe rework -->
+        <div class="project-tile">
+          <h3>cosmic tic</h3>
+          <p>two‑player duel with organic cells, glowing tokens, and portal victory screen.</p>
+          <span class="project-tag">case study</span>
+        </div>
+        <!-- project 3 – notes system -->
+        <div class="project-tile">
+          <h3>folder·pulse</h3>
+          <p>collaborative notes & sharing, with smart folders and reminders.</p>
+          <span class="project-tag">in progress</span>
+        </div>
+        <!-- extra tile to fill -->
+        <div class="project-tile">
+          <h3>folio 2026</h3>
+          <p>this very portfolio — built with raw css, no frameworks, just personality.</p>
+          <span class="project-tag">source</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== footer ===== -->
+    <footer class="foot-block">
+      © 2026 MAAZ KHAN · built with ❄️ and asymmetry
+    </footer>
+
+  </main>
+</body>
+</html>
